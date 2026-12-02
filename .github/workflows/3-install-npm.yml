@@ -1,4 +1,4 @@
-name: 3 - Installer l'application
+name: Installer l'application
 
 on:
   push:
@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Installer Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm        # Ajout de cache
 
-      - name: Installer les dépendances
-        run: npm install
+      - run: npm ci
