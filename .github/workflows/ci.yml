@@ -8,26 +8,10 @@ on:
     workflow_dispatch:
 
 jobs:
-    unit-tests:
-        name: tests unitaires
+    tests:
+        name: tests unitaires et tests d'intégration
         runs-on: ubuntu-latest
-        steps:
-            - name: Récupérer le code
-              uses: actions/checkout@v7
-            - name: Installer Node.js
-              uses: actions/setup-node@v7
-              with:
-                node-version-file: .nvmrc
-                cache: 'npm'
-            - name: Installer les dépendances
-              run: npm ci
-            - name: Lancer les tests unitaires
-              run: npm test
-
-    integration-tests:
-        name: tests d'intégration
-        runs-on: ubuntu-latest
-
+        
         services:
             postgres:
                 image: postgres:16
@@ -55,6 +39,8 @@ jobs:
                 cache: 'npm'
             - name: Installer les dépendances
               run: npm ci
+            - name: Lancer les tests unitaires
+              run: npm test
             - name: Appliquer les migrations
               run: npm run db:migrate
             - name: Lancer les tests d'intégration
@@ -62,7 +48,7 @@ jobs:
 
     build:
         name: Build
-        needs: [unit-tests, integration-tests]
+        needs: [tests]
         runs-on: ubuntu-latest
         steps:
             - name: Récupérer le code
