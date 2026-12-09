@@ -83,4 +83,29 @@ jobs:
                 name: rapport-build
                 path: dist/
                 retention-days: 14
-              
+
+    build-success:
+        name: Notifier le succès du build
+        needs: [build]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Envoyer le message de succès
+              uses: Ilshidur/action-discord@master
+              env:
+                DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+              with:
+                args: 'Build succès sur ${{ github.event.repository.name }}'
+
+
+    build-failed:
+        name: Notifier l'échec du build
+        needs: [build]
+        if: failure()
+        runs-on: ubuntu-latest
+        steps:
+            - name: Envoyer le message d'échec
+              uses: Ilshidur/action-discord@master
+              env:
+                DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+              with:
+                args: 'Build échoué sur ${{ github.event.repository.name }}'     
