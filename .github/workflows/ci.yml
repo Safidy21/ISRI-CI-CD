@@ -100,7 +100,7 @@ jobs:
     build-failed:
         name: Notifier l'échec du build
         needs: [build]
-        if: failure()
+        if: always() && needs.build.result == 'failure'
         runs-on: ubuntu-latest
         steps:
             - name: Envoyer le message d'échec
