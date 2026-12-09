@@ -11,7 +11,7 @@ jobs:
     tests:
         name: tests unitaires et tests d'intégration
         runs-on: ubuntu-latest
-        
+
         services:
             postgres:
                 image: postgres:16
@@ -32,19 +32,25 @@ jobs:
         steps:
             - name: Récupérer le code
               uses: actions/checkout@v7
+              
             - name: Installer Node.js
               uses: actions/setup-node@v7
               with:
                 node-version-file: .nvmrc
                 cache: 'npm'
+
             - name: Installer les dépendances
               run: npm ci
+
             - name: Lancer les tests unitaires
               run: npm test
+
             - name: Appliquer les migrations
               run: npm run db:migrate
+
             - name: Lancer les tests d'intégration
               run: npm run test:integration
+
 
     build:
         name: Build
@@ -53,13 +59,23 @@ jobs:
         steps:
             - name: Récupérer le code
               uses: actions/checkout@v7
+
             - name: Installer Node.js
               uses: actions/setup-node@v7
               with:
                 node-version-file: .nvmrc
                 cache: 'npm'
+
             - name: Installer les dépendances
               run: npm ci
+
             - name: Build de l'app
               run: npm run build
+
+            - name: Stocker le résultat du build
+              uses: actions/upload-artifact@v7
+              with:
+                name: rapport-build
+                path: dist/
+                retention-days: 14
               

@@ -1,1 +1,27 @@
-name: Concatenate
+name: Concatenate strings
+
+on:
+  workflow_dispatch:
+    inputs:
+      string1:
+        description: "Première chaîne"
+        required: true
+        type: string
+      string2:
+        description: "Deuxième chaîne"
+        required: true
+        type: string
+
+jobs:
+  concat:
+    name: concat
+    runs-on: ubuntu-latest
+    steps:
+      - name: Concaténer
+        env:
+          S1: ${{ inputs.string1 }}
+          S2: ${{ inputs.string2 }}
+        run: |
+          RESULT="${S1}${S2}"
+          echo "Résultat : $RESULT"
+          echo "### Résultat : $RESULT" >> "$GITHUB_STEP_SUMMARY"
