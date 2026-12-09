@@ -75,7 +75,7 @@ jobs:
               run: npm ci
 
             - name: Build de l'app
-              run: npm run build
+              run: echec
 
             - name: Stocker le résultat du build
               uses: actions/upload-artifact@v7
